@@ -37,3 +37,7 @@ class DevLabService:
         if self.repository.get_project(project_id) is None:
             raise ValueError("Project does not exist")
         return self.repository.list_tasks(project_id)
+
+    def count_incomplete_tasks(self, project_id: str) -> int:
+        tasks = self.list_project_tasks(project_id)
+        return sum(task.status != TaskStatus.DONE for task in tasks)
